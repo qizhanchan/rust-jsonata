@@ -1,0 +1,69 @@
+[workspace]
+members = [
+    "crates/jsonata-value",
+    "crates/jsonata-regex",
+    "crates/jsonata-ext",
+    "crates/jsonata-parser",
+    "crates/jsonata-format",
+    "crates/jsonata",
+    "crates/jsonata-cli",
+    "crates/jsonatad",
+    "crates/alloc-probe",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+publish = false
+
+[workspace.dependencies]
+# Internal crates
+jsonata-value = { path = "crates/jsonata-value" }
+jsonata-regex = { path = "crates/jsonata-regex" }
+jsonata-ext = { path = "crates/jsonata-ext" }
+jsonata-parser = { path = "crates/jsonata-parser" }
+jsonata-format = { path = "crates/jsonata-format" }
+jsonata = { path = "crates/jsonata" }
+jsonata-cli = { path = "crates/jsonata-cli" }
+jsonatad = { path = "crates/jsonatad" }
+alloc-probe = { path = "crates/alloc-probe" }
+
+# Engine third-party allowlist
+memchr = "2.8.4"
+stacker = "0.1.25"
+foldhash = "0.2.0"
+
+# Service/CLI third-party allowlist
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread", "net", "io-util", "time", "sync", "signal"] }
+hyper = { version = "1.13.1", features = ["http1", "server"] }
+hyper-util = { version = "0.1.22", features = ["tokio"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["raw_value"] }
+subtle = "2.6.1"
+clap = { version = "4.6.10", features = ["derive"] }
+
+# Development third-party allowlist
+proptest = "1.12.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+overflow-checks = true
+debug = "line-tables-only"
+
+[profile.bench]
+inherits = "release"

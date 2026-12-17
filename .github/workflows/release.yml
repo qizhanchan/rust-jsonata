@@ -1,0 +1,135 @@
+name: Release
+
+"on":
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Matches rust-version in Cargo.toml (1.98).
+  RUST_TOOLCHAIN: "1.98.0"
+
+jobs:
+  build:
+    name: build ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # musl produces fully static binaries, but its allocator is slower
+          # than glibc under several jsonatad worker threads. Change the
+          # target string below to x86_64-unknown-linux-gnu if a dynamic
+          # glibc build is acceptable for your target machines.
+          - runner: ubuntu-latest
+            target: x86_64-unknown-linux-musl
+          # Same musl-vs-glibc trade-off as above; change this one target
+          # string to aarch64-unknown-linux-gnu to use the system allocator.
+          - runner: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-musl
+          - runner: macos-14
+            target: aarch64-apple-darwin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check release tag matches workspace version
+        run: |
+          version="$(awk '/^\[workspace\.package\]/{f=1;next} /^\[/{f=0} f && $1=="version" {gsub(/"/,"",$3); print $3; exit}' Cargo.toml)"
+          test -n "$version"
+          echo "workspace version: $version"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "error: tag $GITHUB_REF_NAME does not match workspace version v$version" >&2
+            exit 1
+          fi
+      - name: Install pinned Rust toolchain and target
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+          rustup target add --toolchain "$RUST_TOOLCHAIN" "$TARGET"
+      - name: Install native musl C toolchain
+        if: contains(matrix.target, 'linux-musl')
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
+          echo "CC_${TARGET//-/_}=musl-gcc" >> "$GITHUB_ENV"
+          echo "RUSTFLAGS=-C target-feature=+crt-static" >> "$GITHUB_ENV"
+      - name: Build static release binaries
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          cargo build --release --locked --target "$TARGET" -p jsonata-cli -p jsonatad
+          mkdir -p dist
+          cp "target/$TARGET/release/jsonata" dist/
+          cp "target/$TARGET/release/jsonatad" dist/
+      - name: Verify native Linux build is static
+        if: contains(matrix.target, 'linux-musl')
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          file "target/$TARGET/release/jsonatad" | tee /dev/stderr | grep -Eq 'statically linked|static-pie linked'
+          file "target/$TARGET/release/jsonata" | tee /dev/stderr | grep -Eq 'statically linked|static-pie linked'
+      - name: Run release tests for target
+        env:
+          TARGET: ${{ matrix.target }}
+        run: cargo test --release --locked --target "$TARGET"
+      - name: Run conformance and e2e against built binaries
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          node tools/check-suite.mjs "target/$TARGET/release/jsonata"
+          node tools/check-precision.mjs "target/$TARGET/release/jsonata"
+          node tools/e2e.mjs "target/$TARGET/release/jsonatad"
+      - name: Generate third-party licence notices
+        env:
+          TARGET: ${{ matrix.target }}
+        run: python3 packaging/third_party_licenses.py "$TARGET" dist/THIRD_PARTY_LICENSES.txt
+      - name: Create release archive
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          cp README.md NOTICE dist/
+          tar -C dist -czf "jsonata-${GITHUB_REF_NAME}-${TARGET}.tar.gz" \
+            jsonata jsonatad README.md NOTICE THIRD_PARTY_LICENSES.txt
+          mkdir -p artifacts
+          mv "jsonata-${GITHUB_REF_NAME}-${TARGET}.tar.gz" artifacts/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.target }}
+          path: artifacts/
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Write SHA256SUMS and publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum *.tar.gz > SHA256SUMS
+          cd ..
+          gh release create "$GITHUB_REF_NAME" dist/*.tar.gz dist/SHA256SUMS \
+            --title "$GITHUB_REF_NAME" --verify-tag --generate-notes

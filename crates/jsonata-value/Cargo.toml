@@ -1,0 +1,21 @@
+[package]
+name = "jsonata-value"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+memchr.workspace = true
+stacker.workspace = true
+foldhash.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[[example]]
+name = "jsonata-value-driver"
+path = "examples/driver.rs"

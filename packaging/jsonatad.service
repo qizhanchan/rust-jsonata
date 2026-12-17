@@ -1,0 +1,90 @@
+[Unit]
+# Human-readable unit description for systemctl/status output.
+Description=JSONata HTTP rule service (jsonatad)
+# Documentation link for operators.
+Documentation=https://github.com/qizhanchan/rust-jsonata/blob/main/crates/jsonatad/README.md
+# Order after the network is ready (the service itself listens on loopback).
+After=network-online.target
+# Pull in network-online.target when this unit starts.
+Wants=network-online.target
+
+[Service]
+# Simple foreground process; systemd tracks the jsonatad PID directly.
+Type=simple
+# Binary path and default loopback listener; adjust if installed elsewhere.
+ExecStart=/usr/local/bin/jsonatad --addr 127.0.0.1:8090 --data-dir /var/lib/jsonatad
+# Load the bearer token from a root-readable file (JSONATAD_TOKEN=..., mode 0600).
+# systemd reads EnvironmentFile as the manager before dropping privileges.
+EnvironmentFile=/etc/jsonatad/jsonatad.env
+# Allocate a transient user/group per invocation instead of a static account.
+DynamicUser=yes
+# Create /var/lib/jsonatad as persistent state owned by the service user.
+StateDirectory=jsonatad
+# Create the state directory with mode 0750 (owner rwx, group rx, others none).
+StateDirectoryMode=0750
+# Restart on non-zero exit or signal, but not on a clean stop/restart.
+Restart=on-failure
+# Wait two seconds between automatic restarts.
+RestartSec=2s
+# Wait up to 15 s for graceful shutdown before systemd kills the process.
+TimeoutStopSec=15s
+# Send SIGTERM on stop so jsonatad drains in-flight requests (max 10 s).
+KillSignal=SIGTERM
+# Restrict socket address families to IPv4, IPv6, and Unix sockets.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+# Mount the whole filesystem hierarchy read-only except /dev, /proc, /sys,
+# and the StateDirectory path that systemd makes writable.
+ProtectSystem=strict
+# Make /home, /root, and /run/user inaccessible and empty for the service.
+ProtectHome=yes
+# Give the service a private /tmp and /var/tmp mount namespace.
+PrivateTmp=yes
+# Give the service a private /dev with only pseudo devices (no hardware nodes).
+PrivateDevices=yes
+# Never gain privileges through setuid/setgid binaries on exec.
+NoNewPrivileges=yes
+# Restrict the capability bounding set to empty (no capabilities available).
+CapabilityBoundingSet=
+# Do not add any ambient capabilities to the service process.
+AmbientCapabilities=
+# Make kernel tunables (/proc/sys, /sys) read-only for the service.
+ProtectKernelTunables=yes
+# Prevent loading or unloading kernel modules.
+ProtectKernelModules=yes
+# Prevent access to the kernel ring buffer and kernel logs.
+ProtectKernelLogs=yes
+# Mount the cgroup hierarchy read-only for the service (it stays visible).
+ProtectControlGroups=yes
+# Prevent changing the system clock.
+ProtectClock=yes
+# Prevent changing the host and domain names.
+ProtectHostname=yes
+# Deny real-time scheduling policies/priorities.
+RestrictRealtime=yes
+# Disallow creating setuid/setgid files or directories.
+RestrictSUIDSGID=yes
+# Lock the process execution domain/personality (cannot change ABI personality).
+LockPersonality=yes
+# Deny memory mappings that are both writable and executable (W^X).
+MemoryDenyWriteExecute=yes
+# Allow only the native syscall architecture (no compat 32-bit syscalls).
+SystemCallArchitectures=native
+# Allow the systemd @system-service group; it includes @default, which contains
+# prlimit64 and sched_getaffinity (used by glibc pthread_getattr_np and
+# available_parallelism, i.e. by worker threads and stacker).
+SystemCallFilter=@system-service
+# Subtract @privileged and @resources from the allowed set; prlimit64 and
+# sched_getaffinity stay allowed because they are in @default, not these sets.
+SystemCallFilter=~@privileged @resources
+# Return EPERM for filtered syscalls instead of killing the process.
+SystemCallErrorNumber=EPERM
+# Hide other processes' /proc details from the service.
+ProtectProc=invisible
+# Expose only process-ID entries in /proc, hiding other /proc files.
+ProcSubset=pid
+# Cap the number of open file descriptors (sockets, rule files) at 65536.
+LimitNOFILE=65536
+
+[Install]
+# Enable the unit in the normal multi-user boot target.
+WantedBy=multi-user.target

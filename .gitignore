@@ -1,0 +1,7 @@
+/target/
+/bin/
+/data/
+/third_party/
+/testdata/private/
+*.env
+auth_header

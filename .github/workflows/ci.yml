@@ -1,0 +1,82 @@
+name: CI
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Matches rust-version in Cargo.toml (1.98).
+  RUST_TOOLCHAIN: "1.98.0"
+  # cargo-deny 0.22.3 exists on crates.io and declares rust-version 1.95.0.
+  CARGO_DENY_VERSION: "0.22.3"
+
+jobs:
+  accept:
+    name: accept (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # Linux has not been verified yet; add ubuntu-latest here when it is.
+        os: [macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+          rustup component add --toolchain "$RUST_TOOLCHAIN" clippy rustfmt
+      - name: Cache cargo registry, git checkout, and build output
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ env.RUST_TOOLCHAIN }}-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-${{ env.RUST_TOOLCHAIN }}-
+      - name: Accept all checks
+        run: tools/accept.sh all
+      - name: Accept end-to-end service checks
+        run: tools/accept.sh e2e
+
+  deny:
+    name: cargo deny
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+      - name: Cache cargo registry, git checkout, and installed binaries
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cargo-deny
+          key: ${{ runner.os }}-cargo-deny-${{ env.CARGO_DENY_VERSION }}-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-deny-${{ env.CARGO_DENY_VERSION }}-
+      - name: Install cargo-deny if not cached
+        run: |
+          if [ ! -x "$HOME/.cargo-deny/bin/cargo-deny" ]; then
+            cargo install cargo-deny --version "$CARGO_DENY_VERSION" --locked --root "$HOME/.cargo-deny"
+          fi
+          echo "$HOME/.cargo-deny/bin" >> "$GITHUB_PATH"
+      - name: Check advisories, licences, bans, and sources
+        run: cargo deny check

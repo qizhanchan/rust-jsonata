@@ -1,0 +1,28 @@
+[package]
+name = "jsonatad"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "jsonatad"
+path = "src/lib.rs"
+
+[[bin]]
+name = "jsonatad"
+path = "src/main.rs"
+
+[dependencies]
+jsonata.workspace = true
+jsonata-value.workspace = true
+tokio.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+subtle.workspace = true
+clap.workspace = true

@@ -1,0 +1,562 @@
+{"expr":"$moment()","now":1800000000123,"out":"\"2027-01-15T08:00:00.123Z\""}
+{"expr":"$moment(undefined)","now":1800000000123,"out":"\"2027-01-15T08:00:00.123Z\""}
+{"expr":"$moment(null)","now":1800000000123,"out":"null"}
+{"expr":"$moment('')","now":1800000000123,"out":"null"}
+{"expr":"$moment('2024-01-02')","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$moment('2024-01-02T03:04:05Z')","now":1800000000123,"out":"\"2024-01-02T03:04:05.000Z\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00')","now":1800000000123,"out":"\"2024-01-01T19:04:05.000Z\""}
+{"expr":"$moment('2024-01-02T03:04:05.123Z')","now":1800000000123,"out":"\"2024-01-02T03:04:05.123Z\""}
+{"expr":"$moment(0)","now":1800000000123,"out":"\"1970-01-01T00:00:00.000Z\""}
+{"expr":"$moment(-1)","now":1800000000123,"out":"\"1969-12-31T23:59:59.999Z\""}
+{"expr":"$moment(-1.9)","now":1800000000123,"out":"\"1969-12-31T23:59:59.999Z\""}
+{"expr":"$moment(1.9)","now":1800000000123,"out":"\"1970-01-01T00:00:00.001Z\""}
+{"expr":"$moment(1704164645000)","now":1800000000123,"out":"\"2024-01-02T03:04:05.000Z\""}
+{"expr":"$moment(8640000000000000)","now":1800000000123,"out":"\"+275760-09-13T00:00:00.000Z\""}
+{"expr":"$moment(-8640000000000000)","now":1800000000123,"out":"\"-271821-04-20T00:00:00.000Z\""}
+{"expr":"$moment(8640000000000001)","now":1800000000123,"out":"null"}
+{"expr":"$moment(-8640000000000001)","now":1800000000123,"out":"null"}
+{"expr":"$moment(NaN)","now":1800000000123,"out":"\"2027-01-15T08:00:00.123Z\""}
+{"expr":"$moment(1/0)","now":1800000000123,"out":"null"}
+{"expr":"$moment(true)","now":1800000000123,"out":"null"}
+{"expr":"$moment(false)","now":1800000000123,"out":"null"}
+{"expr":"$moment([])","now":1800000000123,"out":"\"2027-01-15T08:00:00.123Z\""}
+{"expr":"$moment({})","now":1800000000123,"out":"\"2027-01-15T08:00:00.123Z\""}
+{"expr":"$moment('x')","now":1800000000123,"out":"null"}
+{"expr":"$moment('2024-13-40')","now":1800000000123,"out":"null"}
+{"expr":"$moment('2024-02-30')","now":1800000000123,"out":"null"}
+{"expr":"$moment([2024])","now":1800000000123,"out":"\"2024-01-01T00:00:00.000Z\""}
+{"expr":"$moment([2024,0])","now":1800000000123,"out":"\"2024-01-01T00:00:00.000Z\""}
+{"expr":"$moment([2024,0,2])","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$moment([2024,0,2,3,4,5,6])","now":1800000000123,"out":"\"2024-01-02T03:04:05.006Z\""}
+{"expr":"$moment([2024,0,2,3,4,5,6,7])","now":1800000000123,"out":"\"2024-01-02T03:04:05.006Z\""}
+{"expr":"$moment(['2024-01-02'])","now":1800000000123,"out":"\"2024-01-01T00:00:00.000Z\""}
+{"expr":"$moment(['2024-01-02','YYYY-MM-DD'])","now":1800000000123,"out":"null"}
+{"expr":"$moment([true])","now":1800000000123,"out":"null"}
+{"expr":"$moment([[2024,0,2]])","now":1800000000123,"out":"\"2024-01-01T00:00:00.000Z\""}
+{"expr":"$moment([99,0,1])","now":1800000000123,"out":"\"0099-01-01T00:00:00.000Z\""}
+{"expr":"$moment([0,0,1])","now":1800000000123,"out":"\"0000-01-01T00:00:00.000Z\""}
+{"expr":"$moment([100,0,1])","now":1800000000123,"out":"\"0100-01-01T00:00:00.000Z\""}
+{"expr":"$moment([2024,1,29])","now":1800000000123,"out":"\"2024-02-29T00:00:00.000Z\""}
+{"expr":"$moment([2023,1,29])","now":1800000000123,"out":"null"}
+{"expr":"$moment([2024,12])","now":1800000000123,"out":"null"}
+{"expr":"$moment([2024,0,32])","now":1800000000123,"out":"null"}
+{"expr":"$moment([2024,0,2,24,0,0,0])","now":1800000000123,"out":"\"2024-01-03T00:00:00.000Z\""}
+{"expr":"$moment([2024,0,2,24,0,0,1])","now":1800000000123,"out":"null"}
+{"expr":"$moment([2024,0,2,-1])","now":1800000000123,"out":"null"}
+{"expr":"$moment([2024,0,2,0,-1])","now":1800000000123,"out":"null"}
+{"expr":"$moment([2024.9])","now":1800000000123,"out":"\"2024-01-01T00:00:00.000Z\""}
+{"expr":"$moment([-1.9])","now":1800000000123,"out":"\"-000001-01-01T00:00:00.000Z\""}
+{"expr":"$moment([' 2024x'])","now":1800000000123,"out":"\"2024-01-01T00:00:00.000Z\""}
+{"expr":"$moment('2024-01-02','YYYY-MM-DD')","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$moment('2024/01/02','YYYY/MM/DD')","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$moment('02-01-2024','DD-MM-YYYY')","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$moment('2024-01-02', null)","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$moment('2024-01-02', true)","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$moment(null, 'YYYY')","now":1800000000123,"out":"null"}
+{"expr":"$moment($moment('2024-01-02'))","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$moment('2024-01-02').clone()","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$moment(1704164645000, 'YYYY')","now":1800000000123,"out":"\"1704-01-01T00:00:00.000Z\""}
+{"expr":"$moment('2024-01-02T03:04:05.999Z')","now":1800000000123,"out":"\"2024-01-02T03:04:05.999Z\""}
+{"expr":"$moment('2024-01-02 03:04:05')","now":1800000000123,"out":"\"2024-01-02T03:04:05.000Z\""}
+{"expr":"$moment('Tue, 02 Jan 2024 03:04:05 GMT')","now":1800000000123,"out":"\"2024-01-02T03:04:05.000Z\""}
+{"expr":"$moment('/Date(1704164645000)/')","now":1800000000123,"out":"\"2024-01-02T03:04:05.000Z\""}
+{"expr":"$moment('/Date(-1)/')","now":1800000000123,"out":"\"1969-12-31T23:59:59.999Z\""}
+{"expr":"$moment('1970-01-01T00:00:00Z')","now":1800000000123,"out":"\"1970-01-01T00:00:00.000Z\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').format('YYYY-MM-DD')","now":1800000000123,"out":"\"2024-01-02\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').format('YYYY-MM-DD HH:mm:ss.SSS')","now":1800000000123,"out":"\"2024-01-02 03:04:05.000\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').format('MMM D, YYYY h:mm A')","now":1800000000123,"out":"\"Jan 2, 2024 3:04 AM\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').format('Z ZZ z X x')","now":1800000000123,"out":"\"+00:00 +0000  1704164645 1704164645000\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').format('dddd dddd Do')","now":1800000000123,"out":"\"Tuesday Tuesday 2nd\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').format('')","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').format('YYYY', 'x')","now":1800000000123,"out":"\"2024\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utc().format()","now":1800000000123,"out":"\"2024-01-02T03:04:05Z\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utc().format('YYYY-MM-DDTHH:mm:ss Z')","now":1800000000123,"out":"\"2024-01-02T03:04:05 +00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').local().format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset('+08:00').format()","now":1800000000123,"out":"\"2024-01-02T11:04:05+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset('+08:00').format('YYYY-MM-DD HH:mm Z ZZ')","now":1800000000123,"out":"\"2024-01-02 11:04 +08:00 +0800\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset(480).format()","now":1800000000123,"out":"\"2024-01-02T11:04:05+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset(8).format()","now":1800000000123,"out":"\"2024-01-02T11:04:05+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset(-300).format('Z')","now":1800000000123,"out":"\"-05:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset('-05:30').format('Z ZZ')","now":1800000000123,"out":"\"-05:30 -0530\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset('+0800').format('Z')","now":1800000000123,"out":"\"+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset('+08').format('Z')","now":1800000000123,"out":"\"+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset('bad').format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset(0).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset(-0).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset(480, true).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset(480, 1).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset('+08:00', true).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset().toString()","now":1800000000123,"err_code":"T1006","err_token":"toString","err_pos":53}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset('+08:00').utcOffset()","now":1800000000123,"out":"480"}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset('+08:00').utc().format()","now":1800000000123,"out":"\"2024-01-02T03:04:05Z\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset('+08:00').local().format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset({}).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset(true).format('Z')","now":1800000000123,"out":"\"+01:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset(false).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset(null).format('Z')","now":1800000000123,"err_code":"T1006","err_token":"format","err_pos":55}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset(undefined).format('Z')","now":1800000000123,"err_code":"T1006","err_token":"format","err_pos":60}
+{"expr":"$moment('2024-01-02T03:04:05Z').utc(true).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05Z\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utc(false).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05Z\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utc(1).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05Z\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').local(1).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').isValid()","now":1800000000123,"out":"true"}
+{"expr":"$moment('2024-01-02T03:04:05Z').isValid(1)","now":1800000000123,"out":"true"}
+{"expr":"$moment('2024-01-02T03:04:05Z').toISOString()","now":1800000000123,"out":"\"2024-01-02T03:04:05.000Z\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').toISOString(1)","now":1800000000123,"out":"\"2024-01-02T03:04:05.000Z\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').unix()","now":1800000000123,"out":"1704164645"}
+{"expr":"$moment('2024-01-02T03:04:05Z').unix(1)","now":1800000000123,"out":"1704164645"}
+{"expr":"$moment('2024-01-02T03:04:05Z').valueOf()","now":1800000000123,"out":"1704164645000"}
+{"expr":"$moment('2024-01-02T03:04:05Z').valueOf(1)","now":1800000000123,"out":"1704164645000"}
+{"expr":"$moment('2024-01-02T03:04:05Z').clone().format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').clone(1).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').clone().isValid()","now":1800000000123,"out":"true"}
+{"expr":"$moment('2024-01-02T03:04:05Z').format(null)","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').format(false)","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').format(0)","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').format(undefined)","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').format(true)","now":1800000000123,"err_code":"T0410"}
+{"expr":"$moment('2024-01-02T03:04:05Z').format(123)","now":1800000000123,"err_code":"T0410"}
+{"expr":"$moment('2024-01-02T03:04:05Z').format({})","now":1800000000123,"err_code":"T0410"}
+{"expr":"$moment('2024-01-02T03:04:05Z').nope","now":1800000000123,"undef":true}
+{"expr":"$moment('2024-01-02T03:04:05Z').nope()","now":1800000000123,"err_code":"T1006","err_token":"nope","err_pos":37}
+{"expr":"$moment('2024-01-02T03:04:05Z').formatx()","now":1800000000123,"err_code":"T1006","err_token":"formatx","err_pos":40}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').format()","now":1800000000123,"out":"\"2024-01-01T19:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').format('YYYY-MM-DD')","now":1800000000123,"out":"\"2024-01-01\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').format('YYYY-MM-DD HH:mm:ss.SSS')","now":1800000000123,"out":"\"2024-01-01 19:04:05.000\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').format('MMM D, YYYY h:mm A')","now":1800000000123,"out":"\"Jan 1, 2024 7:04 PM\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').format('Z ZZ z X x')","now":1800000000123,"out":"\"+00:00 +0000  1704135845 1704135845000\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').format('dddd dddd Do')","now":1800000000123,"out":"\"Monday Monday 1st\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').format('')","now":1800000000123,"out":"\"2024-01-01T19:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').format('YYYY', 'x')","now":1800000000123,"out":"\"2024\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utc().format()","now":1800000000123,"out":"\"2024-01-01T19:04:05Z\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utc().format('YYYY-MM-DDTHH:mm:ss Z')","now":1800000000123,"out":"\"2024-01-01T19:04:05 +00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').local().format()","now":1800000000123,"out":"\"2024-01-01T19:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset('+08:00').format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset('+08:00').format('YYYY-MM-DD HH:mm Z ZZ')","now":1800000000123,"out":"\"2024-01-02 03:04 +08:00 +0800\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset(480).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset(8).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset(-300).format('Z')","now":1800000000123,"out":"\"-05:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset('-05:30').format('Z ZZ')","now":1800000000123,"out":"\"-05:30 -0530\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset('+0800').format('Z')","now":1800000000123,"out":"\"+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset('+08').format('Z')","now":1800000000123,"out":"\"+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset('bad').format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset(0).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset(-0).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset(480, true).format()","now":1800000000123,"out":"\"2024-01-01T19:04:05+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset(480, 1).format()","now":1800000000123,"out":"\"2024-01-01T19:04:05+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset('+08:00', true).format()","now":1800000000123,"out":"\"2024-01-01T19:04:05+08:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset().toString()","now":1800000000123,"err_code":"T1006","err_token":"toString","err_pos":58}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset('+08:00').utcOffset()","now":1800000000123,"out":"480"}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset('+08:00').utc().format()","now":1800000000123,"out":"\"2024-01-01T19:04:05Z\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset('+08:00').local().format()","now":1800000000123,"out":"\"2024-01-01T19:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset({}).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset(true).format('Z')","now":1800000000123,"out":"\"+01:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset(false).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset(null).format('Z')","now":1800000000123,"err_code":"T1006","err_token":"format","err_pos":60}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utcOffset(undefined).format('Z')","now":1800000000123,"err_code":"T1006","err_token":"format","err_pos":65}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utc(true).format()","now":1800000000123,"out":"\"2024-01-01T19:04:05Z\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utc(false).format()","now":1800000000123,"out":"\"2024-01-01T19:04:05Z\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utc(1).format()","now":1800000000123,"out":"\"2024-01-01T19:04:05Z\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').local(1).format()","now":1800000000123,"out":"\"2024-01-01T19:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').isValid()","now":1800000000123,"out":"true"}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').isValid(1)","now":1800000000123,"out":"true"}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').toISOString()","now":1800000000123,"out":"\"2024-01-01T19:04:05.000Z\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').toISOString(1)","now":1800000000123,"out":"\"2024-01-01T19:04:05.000Z\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').unix()","now":1800000000123,"out":"1704135845"}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').unix(1)","now":1800000000123,"out":"1704135845"}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').valueOf()","now":1800000000123,"out":"1704135845000"}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').valueOf(1)","now":1800000000123,"out":"1704135845000"}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').clone().format()","now":1800000000123,"out":"\"2024-01-01T19:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').clone(1).format()","now":1800000000123,"out":"\"2024-01-01T19:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').clone().isValid()","now":1800000000123,"out":"true"}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').format(null)","now":1800000000123,"out":"\"2024-01-01T19:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').format(false)","now":1800000000123,"out":"\"2024-01-01T19:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').format(0)","now":1800000000123,"out":"\"2024-01-01T19:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').format(undefined)","now":1800000000123,"out":"\"2024-01-01T19:04:05+00:00\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').format(true)","now":1800000000123,"err_code":"T0410"}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').format(123)","now":1800000000123,"err_code":"T0410"}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').format({})","now":1800000000123,"err_code":"T0410"}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').nope","now":1800000000123,"undef":true}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').nope()","now":1800000000123,"err_code":"T1006","err_token":"nope","err_pos":42}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').formatx()","now":1800000000123,"err_code":"T1006","err_token":"formatx","err_pos":45}
+{"expr":"$moment('2024-01-02').format()","now":1800000000123,"out":"\"2024-01-02T00:00:00+00:00\""}
+{"expr":"$moment('2024-01-02').format('YYYY-MM-DD')","now":1800000000123,"out":"\"2024-01-02\""}
+{"expr":"$moment('2024-01-02').format('YYYY-MM-DD HH:mm:ss.SSS')","now":1800000000123,"out":"\"2024-01-02 00:00:00.000\""}
+{"expr":"$moment('2024-01-02').format('MMM D, YYYY h:mm A')","now":1800000000123,"out":"\"Jan 2, 2024 12:00 AM\""}
+{"expr":"$moment('2024-01-02').format('Z ZZ z X x')","now":1800000000123,"out":"\"+00:00 +0000  1704153600 1704153600000\""}
+{"expr":"$moment('2024-01-02').format('dddd dddd Do')","now":1800000000123,"out":"\"Tuesday Tuesday 2nd\""}
+{"expr":"$moment('2024-01-02').format('')","now":1800000000123,"out":"\"2024-01-02T00:00:00+00:00\""}
+{"expr":"$moment('2024-01-02').format('YYYY', 'x')","now":1800000000123,"out":"\"2024\""}
+{"expr":"$moment('2024-01-02').utc().format()","now":1800000000123,"out":"\"2024-01-02T00:00:00Z\""}
+{"expr":"$moment('2024-01-02').utc().format('YYYY-MM-DDTHH:mm:ss Z')","now":1800000000123,"out":"\"2024-01-02T00:00:00 +00:00\""}
+{"expr":"$moment('2024-01-02').local().format()","now":1800000000123,"out":"\"2024-01-02T00:00:00+00:00\""}
+{"expr":"$moment('2024-01-02').utcOffset('+08:00').format()","now":1800000000123,"out":"\"2024-01-02T08:00:00+08:00\""}
+{"expr":"$moment('2024-01-02').utcOffset('+08:00').format('YYYY-MM-DD HH:mm Z ZZ')","now":1800000000123,"out":"\"2024-01-02 08:00 +08:00 +0800\""}
+{"expr":"$moment('2024-01-02').utcOffset(480).format()","now":1800000000123,"out":"\"2024-01-02T08:00:00+08:00\""}
+{"expr":"$moment('2024-01-02').utcOffset(8).format()","now":1800000000123,"out":"\"2024-01-02T08:00:00+08:00\""}
+{"expr":"$moment('2024-01-02').utcOffset(-300).format('Z')","now":1800000000123,"out":"\"-05:00\""}
+{"expr":"$moment('2024-01-02').utcOffset('-05:30').format('Z ZZ')","now":1800000000123,"out":"\"-05:30 -0530\""}
+{"expr":"$moment('2024-01-02').utcOffset('+0800').format('Z')","now":1800000000123,"out":"\"+08:00\""}
+{"expr":"$moment('2024-01-02').utcOffset('+08').format('Z')","now":1800000000123,"out":"\"+08:00\""}
+{"expr":"$moment('2024-01-02').utcOffset('bad').format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment('2024-01-02').utcOffset(0).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment('2024-01-02').utcOffset(-0).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment('2024-01-02').utcOffset(480, true).format()","now":1800000000123,"out":"\"2024-01-02T00:00:00+08:00\""}
+{"expr":"$moment('2024-01-02').utcOffset(480, 1).format()","now":1800000000123,"out":"\"2024-01-02T00:00:00+08:00\""}
+{"expr":"$moment('2024-01-02').utcOffset('+08:00', true).format()","now":1800000000123,"out":"\"2024-01-02T00:00:00+08:00\""}
+{"expr":"$moment('2024-01-02').utcOffset().toString()","now":1800000000123,"err_code":"T1006","err_token":"toString","err_pos":43}
+{"expr":"$moment('2024-01-02').utcOffset('+08:00').utcOffset()","now":1800000000123,"out":"480"}
+{"expr":"$moment('2024-01-02').utcOffset('+08:00').utc().format()","now":1800000000123,"out":"\"2024-01-02T00:00:00Z\""}
+{"expr":"$moment('2024-01-02').utcOffset('+08:00').local().format()","now":1800000000123,"out":"\"2024-01-02T00:00:00+00:00\""}
+{"expr":"$moment('2024-01-02').utcOffset({}).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment('2024-01-02').utcOffset(true).format('Z')","now":1800000000123,"out":"\"+01:00\""}
+{"expr":"$moment('2024-01-02').utcOffset(false).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment('2024-01-02').utcOffset(null).format('Z')","now":1800000000123,"err_code":"T1006","err_token":"format","err_pos":45}
+{"expr":"$moment('2024-01-02').utcOffset(undefined).format('Z')","now":1800000000123,"err_code":"T1006","err_token":"format","err_pos":50}
+{"expr":"$moment('2024-01-02').utc(true).format()","now":1800000000123,"out":"\"2024-01-02T00:00:00Z\""}
+{"expr":"$moment('2024-01-02').utc(false).format()","now":1800000000123,"out":"\"2024-01-02T00:00:00Z\""}
+{"expr":"$moment('2024-01-02').utc(1).format()","now":1800000000123,"out":"\"2024-01-02T00:00:00Z\""}
+{"expr":"$moment('2024-01-02').local(1).format()","now":1800000000123,"out":"\"2024-01-02T00:00:00+00:00\""}
+{"expr":"$moment('2024-01-02').isValid()","now":1800000000123,"out":"true"}
+{"expr":"$moment('2024-01-02').isValid(1)","now":1800000000123,"out":"true"}
+{"expr":"$moment('2024-01-02').toISOString()","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$moment('2024-01-02').toISOString(1)","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$moment('2024-01-02').unix()","now":1800000000123,"out":"1704153600"}
+{"expr":"$moment('2024-01-02').unix(1)","now":1800000000123,"out":"1704153600"}
+{"expr":"$moment('2024-01-02').valueOf()","now":1800000000123,"out":"1704153600000"}
+{"expr":"$moment('2024-01-02').valueOf(1)","now":1800000000123,"out":"1704153600000"}
+{"expr":"$moment('2024-01-02').clone().format()","now":1800000000123,"out":"\"2024-01-02T00:00:00+00:00\""}
+{"expr":"$moment('2024-01-02').clone(1).format()","now":1800000000123,"out":"\"2024-01-02T00:00:00+00:00\""}
+{"expr":"$moment('2024-01-02').clone().isValid()","now":1800000000123,"out":"true"}
+{"expr":"$moment('2024-01-02').format(null)","now":1800000000123,"out":"\"2024-01-02T00:00:00+00:00\""}
+{"expr":"$moment('2024-01-02').format(false)","now":1800000000123,"out":"\"2024-01-02T00:00:00+00:00\""}
+{"expr":"$moment('2024-01-02').format(0)","now":1800000000123,"out":"\"2024-01-02T00:00:00+00:00\""}
+{"expr":"$moment('2024-01-02').format(undefined)","now":1800000000123,"out":"\"2024-01-02T00:00:00+00:00\""}
+{"expr":"$moment('2024-01-02').format(true)","now":1800000000123,"err_code":"T0410"}
+{"expr":"$moment('2024-01-02').format(123)","now":1800000000123,"err_code":"T0410"}
+{"expr":"$moment('2024-01-02').format({})","now":1800000000123,"err_code":"T0410"}
+{"expr":"$moment('2024-01-02').nope","now":1800000000123,"undef":true}
+{"expr":"$moment('2024-01-02').nope()","now":1800000000123,"err_code":"T1006","err_token":"nope","err_pos":27}
+{"expr":"$moment('2024-01-02').formatx()","now":1800000000123,"err_code":"T1006","err_token":"formatx","err_pos":30}
+{"expr":"$moment('x').format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').format('YYYY-MM-DD')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').format('YYYY-MM-DD HH:mm:ss.SSS')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').format('MMM D, YYYY h:mm A')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').format('Z ZZ z X x')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').format('dddd dddd Do')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').format('')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').format('YYYY', 'x')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utc().format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utc().format('YYYY-MM-DDTHH:mm:ss Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').local().format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset('+08:00').format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset('+08:00').format('YYYY-MM-DD HH:mm Z ZZ')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset(480).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset(8).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset(-300).format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset('-05:30').format('Z ZZ')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset('+0800').format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset('+08').format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset('bad').format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset(0).format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset(-0).format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset(480, true).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset(480, 1).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset('+08:00', true).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset().toString()","now":1800000000123,"err_code":"T1006","err_token":"toString","err_pos":34}
+{"expr":"$moment('x').utcOffset('+08:00').utcOffset()","now":1800000000123,"out":"null"}
+{"expr":"$moment('x').utcOffset('+08:00').utc().format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset('+08:00').local().format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset({}).format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset(true).format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset(false).format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset(null).format('Z')","now":1800000000123,"err_code":"T1006","err_token":"format","err_pos":36}
+{"expr":"$moment('x').utcOffset(undefined).format('Z')","now":1800000000123,"err_code":"T1006","err_token":"format","err_pos":41}
+{"expr":"$moment('x').utc(true).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utc(false).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utc(1).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').local(1).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').isValid()","now":1800000000123,"out":"false"}
+{"expr":"$moment('x').isValid(1)","now":1800000000123,"out":"false"}
+{"expr":"$moment('x').toISOString()","now":1800000000123,"out":"null"}
+{"expr":"$moment('x').toISOString(1)","now":1800000000123,"out":"null"}
+{"expr":"$moment('x').unix()","now":1800000000123,"out":"null"}
+{"expr":"$moment('x').unix(1)","now":1800000000123,"out":"null"}
+{"expr":"$moment('x').valueOf()","now":1800000000123,"out":"null"}
+{"expr":"$moment('x').valueOf(1)","now":1800000000123,"out":"null"}
+{"expr":"$moment('x').clone().format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').clone(1).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').clone().isValid()","now":1800000000123,"out":"false"}
+{"expr":"$moment('x').format(null)","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').format(false)","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').format(0)","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').format(undefined)","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').format(true)","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').format(123)","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').format({})","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').nope","now":1800000000123,"undef":true}
+{"expr":"$moment('x').nope()","now":1800000000123,"err_code":"T1006","err_token":"nope","err_pos":18}
+{"expr":"$moment('x').formatx()","now":1800000000123,"err_code":"T1006","err_token":"formatx","err_pos":21}
+{"expr":"$moment(null).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).format('YYYY-MM-DD')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).format('YYYY-MM-DD HH:mm:ss.SSS')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).format('MMM D, YYYY h:mm A')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).format('Z ZZ z X x')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).format('dddd dddd Do')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).format('')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).format('YYYY', 'x')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utc().format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utc().format('YYYY-MM-DDTHH:mm:ss Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).local().format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset('+08:00').format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset('+08:00').format('YYYY-MM-DD HH:mm Z ZZ')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset(480).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset(8).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset(-300).format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset('-05:30').format('Z ZZ')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset('+0800').format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset('+08').format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset('bad').format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset(0).format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset(-0).format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset(480, true).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset(480, 1).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset('+08:00', true).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset().toString()","now":1800000000123,"err_code":"T1006","err_token":"toString","err_pos":35}
+{"expr":"$moment(null).utcOffset('+08:00').utcOffset()","now":1800000000123,"out":"null"}
+{"expr":"$moment(null).utcOffset('+08:00').utc().format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset('+08:00').local().format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset({}).format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset(true).format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset(false).format('Z')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utcOffset(null).format('Z')","now":1800000000123,"err_code":"T1006","err_token":"format","err_pos":37}
+{"expr":"$moment(null).utcOffset(undefined).format('Z')","now":1800000000123,"err_code":"T1006","err_token":"format","err_pos":42}
+{"expr":"$moment(null).utc(true).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utc(false).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).utc(1).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).local(1).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).isValid()","now":1800000000123,"out":"false"}
+{"expr":"$moment(null).isValid(1)","now":1800000000123,"out":"false"}
+{"expr":"$moment(null).toISOString()","now":1800000000123,"out":"null"}
+{"expr":"$moment(null).toISOString(1)","now":1800000000123,"out":"null"}
+{"expr":"$moment(null).unix()","now":1800000000123,"out":"null"}
+{"expr":"$moment(null).unix(1)","now":1800000000123,"out":"null"}
+{"expr":"$moment(null).valueOf()","now":1800000000123,"out":"null"}
+{"expr":"$moment(null).valueOf(1)","now":1800000000123,"out":"null"}
+{"expr":"$moment(null).clone().format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).clone(1).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).clone().isValid()","now":1800000000123,"out":"false"}
+{"expr":"$moment(null).format(null)","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).format(false)","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).format(0)","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).format(undefined)","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).format(true)","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).format(123)","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).format({})","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment(null).nope","now":1800000000123,"undef":true}
+{"expr":"$moment(null).nope()","now":1800000000123,"err_code":"T1006","err_token":"nope","err_pos":19}
+{"expr":"$moment(null).formatx()","now":1800000000123,"err_code":"T1006","err_token":"formatx","err_pos":22}
+{"expr":"$moment(1704164645000).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment(1704164645000).format('YYYY-MM-DD')","now":1800000000123,"out":"\"2024-01-02\""}
+{"expr":"$moment(1704164645000).format('YYYY-MM-DD HH:mm:ss.SSS')","now":1800000000123,"out":"\"2024-01-02 03:04:05.000\""}
+{"expr":"$moment(1704164645000).format('MMM D, YYYY h:mm A')","now":1800000000123,"out":"\"Jan 2, 2024 3:04 AM\""}
+{"expr":"$moment(1704164645000).format('Z ZZ z X x')","now":1800000000123,"out":"\"+00:00 +0000  1704164645 1704164645000\""}
+{"expr":"$moment(1704164645000).format('dddd dddd Do')","now":1800000000123,"out":"\"Tuesday Tuesday 2nd\""}
+{"expr":"$moment(1704164645000).format('')","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment(1704164645000).format('YYYY', 'x')","now":1800000000123,"out":"\"2024\""}
+{"expr":"$moment(1704164645000).utc().format()","now":1800000000123,"out":"\"2024-01-02T03:04:05Z\""}
+{"expr":"$moment(1704164645000).utc().format('YYYY-MM-DDTHH:mm:ss Z')","now":1800000000123,"out":"\"2024-01-02T03:04:05 +00:00\""}
+{"expr":"$moment(1704164645000).local().format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment(1704164645000).utcOffset('+08:00').format()","now":1800000000123,"out":"\"2024-01-02T11:04:05+08:00\""}
+{"expr":"$moment(1704164645000).utcOffset('+08:00').format('YYYY-MM-DD HH:mm Z ZZ')","now":1800000000123,"out":"\"2024-01-02 11:04 +08:00 +0800\""}
+{"expr":"$moment(1704164645000).utcOffset(480).format()","now":1800000000123,"out":"\"2024-01-02T11:04:05+08:00\""}
+{"expr":"$moment(1704164645000).utcOffset(8).format()","now":1800000000123,"out":"\"2024-01-02T11:04:05+08:00\""}
+{"expr":"$moment(1704164645000).utcOffset(-300).format('Z')","now":1800000000123,"out":"\"-05:00\""}
+{"expr":"$moment(1704164645000).utcOffset('-05:30').format('Z ZZ')","now":1800000000123,"out":"\"-05:30 -0530\""}
+{"expr":"$moment(1704164645000).utcOffset('+0800').format('Z')","now":1800000000123,"out":"\"+08:00\""}
+{"expr":"$moment(1704164645000).utcOffset('+08').format('Z')","now":1800000000123,"out":"\"+08:00\""}
+{"expr":"$moment(1704164645000).utcOffset('bad').format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment(1704164645000).utcOffset(0).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment(1704164645000).utcOffset(-0).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment(1704164645000).utcOffset(480, true).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+08:00\""}
+{"expr":"$moment(1704164645000).utcOffset(480, 1).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+08:00\""}
+{"expr":"$moment(1704164645000).utcOffset('+08:00', true).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+08:00\""}
+{"expr":"$moment(1704164645000).utcOffset().toString()","now":1800000000123,"err_code":"T1006","err_token":"toString","err_pos":44}
+{"expr":"$moment(1704164645000).utcOffset('+08:00').utcOffset()","now":1800000000123,"out":"480"}
+{"expr":"$moment(1704164645000).utcOffset('+08:00').utc().format()","now":1800000000123,"out":"\"2024-01-02T03:04:05Z\""}
+{"expr":"$moment(1704164645000).utcOffset('+08:00').local().format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment(1704164645000).utcOffset({}).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment(1704164645000).utcOffset(true).format('Z')","now":1800000000123,"out":"\"+01:00\""}
+{"expr":"$moment(1704164645000).utcOffset(false).format('Z')","now":1800000000123,"out":"\"+00:00\""}
+{"expr":"$moment(1704164645000).utcOffset(null).format('Z')","now":1800000000123,"err_code":"T1006","err_token":"format","err_pos":46}
+{"expr":"$moment(1704164645000).utcOffset(undefined).format('Z')","now":1800000000123,"err_code":"T1006","err_token":"format","err_pos":51}
+{"expr":"$moment(1704164645000).utc(true).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05Z\""}
+{"expr":"$moment(1704164645000).utc(false).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05Z\""}
+{"expr":"$moment(1704164645000).utc(1).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05Z\""}
+{"expr":"$moment(1704164645000).local(1).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment(1704164645000).isValid()","now":1800000000123,"out":"true"}
+{"expr":"$moment(1704164645000).isValid(1)","now":1800000000123,"out":"true"}
+{"expr":"$moment(1704164645000).toISOString()","now":1800000000123,"out":"\"2024-01-02T03:04:05.000Z\""}
+{"expr":"$moment(1704164645000).toISOString(1)","now":1800000000123,"out":"\"2024-01-02T03:04:05.000Z\""}
+{"expr":"$moment(1704164645000).unix()","now":1800000000123,"out":"1704164645"}
+{"expr":"$moment(1704164645000).unix(1)","now":1800000000123,"out":"1704164645"}
+{"expr":"$moment(1704164645000).valueOf()","now":1800000000123,"out":"1704164645000"}
+{"expr":"$moment(1704164645000).valueOf(1)","now":1800000000123,"out":"1704164645000"}
+{"expr":"$moment(1704164645000).clone().format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment(1704164645000).clone(1).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment(1704164645000).clone().isValid()","now":1800000000123,"out":"true"}
+{"expr":"$moment(1704164645000).format(null)","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment(1704164645000).format(false)","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment(1704164645000).format(0)","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment(1704164645000).format(undefined)","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$moment(1704164645000).format(true)","now":1800000000123,"err_code":"T0410"}
+{"expr":"$moment(1704164645000).format(123)","now":1800000000123,"err_code":"T0410"}
+{"expr":"$moment(1704164645000).format({})","now":1800000000123,"err_code":"T0410"}
+{"expr":"$moment(1704164645000).nope","now":1800000000123,"undef":true}
+{"expr":"$moment(1704164645000).nope()","now":1800000000123,"err_code":"T1006","err_token":"nope","err_pos":28}
+{"expr":"$moment(1704164645000).formatx()","now":1800000000123,"err_code":"T1006","err_token":"formatx","err_pos":31}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utc().format('YYYY-MM-DD HH:mm')","now":1800000000123,"out":"\"2024-01-01 19:04\""}
+{"expr":"$moment('2024-01-02T03:04:05+08:00').utc().utcOffset(-300).format()","now":1800000000123,"out":"\"2024-01-01T14:04:05-05:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset('+08:00').utcOffset('-05:00').format()","now":1800000000123,"out":"\"2024-01-01T22:04:05-05:00\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset('+08:00').utcOffset('-05:00').utcOffset()","now":1800000000123,"out":"-300"}
+{"expr":"$moment('2024-01-02T03:04:05Z').utcOffset(90).clone().format('Z')","now":1800000000123,"out":"\"+01:30\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').clone().utcOffset('+08:00').format('Z')","now":1800000000123,"out":"\"+08:00\""}
+{"expr":"$moment('x').utc().format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').local().format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset(480).format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset('+08:00').format()","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"$moment('x').utcOffset()","now":1800000000123,"out":"null"}
+{"expr":"$moment('x').clone().toISOString()","now":1800000000123,"out":"null"}
+{"expr":"$moment('x').clone().utcOffset()","now":1800000000123,"out":"null"}
+{"expr":"$moment('x').unix()","now":1800000000123,"out":"null"}
+{"expr":"$moment('x').valueOf()","now":1800000000123,"out":"null"}
+{"expr":"$moment('x').isValid()","now":1800000000123,"out":"false"}
+{"expr":"$moment(0).utc().format()","now":1800000000123,"out":"\"1970-01-01T00:00:00Z\""}
+{"expr":"$moment(0).local().format()","now":1800000000123,"out":"\"1970-01-01T00:00:00+00:00\""}
+{"expr":"$moment(0).utcOffset('+08:00').format()","now":1800000000123,"out":"\"1970-01-01T08:00:00+08:00\""}
+{"expr":"$moment([2024,0,2,3,4,5,6]).utc().format()","now":1800000000123,"out":"\"2024-01-02T03:04:05Z\""}
+{"expr":"$moment([2024,0,2,3,4,5,6]).format()","now":1800000000123,"out":"\"2024-01-02T03:04:05+00:00\""}
+{"expr":"$type($moment('2024-01-02T03:04:05Z'))","now":1800000000123,"out":"\"object\""}
+{"expr":"$string($moment('2024-01-02T03:04:05Z'))","now":1800000000123,"out":"\"\\\"2024-01-02T03:04:05.000Z\\\"\""}
+{"expr":"$moment('2024-01-02T03:04:05Z') & '!'","now":1800000000123,"out":"\"\\\"2024-01-02T03:04:05.000Z\\\"!\""}
+{"expr":"$moment('2024-01-02T03:04:05Z') = $moment('2024-01-02T03:04:05Z')","now":1800000000123,"out":"true"}
+{"expr":"$moment('2024-01-02T03:04:05Z') != $moment('2024-01-02T03:04:05Z')","now":1800000000123,"out":"false"}
+{"expr":"$exists($moment('2024-01-02T03:04:05Z'))","now":1800000000123,"out":"true"}
+{"expr":"$boolean($moment('2024-01-02T03:04:05Z'))","now":1800000000123,"out":"true"}
+{"expr":"$not($moment('2024-01-02T03:04:05Z'))","now":1800000000123,"out":"false"}
+{"expr":"[$moment('2024-01-02T03:04:05Z'), 1]","now":1800000000123,"out":"[\"2024-01-02T03:04:05.000Z\",1]"}
+{"expr":"{'m': $moment('2024-01-02T03:04:05Z')}","now":1800000000123,"out":"{\"m\":\"2024-01-02T03:04:05.000Z\"}"}
+{"expr":"$string([$moment('2024-01-02T03:04:05Z')])","now":1800000000123,"out":"\"[\\\"2024-01-02T03:04:05.000Z\\\"]\""}
+{"expr":"$string({'m': $moment('2024-01-02T03:04:05Z')})","now":1800000000123,"out":"\"{\\\"m\\\":\\\"2024-01-02T03:04:05.000Z\\\"}\""}
+{"expr":"$moment('2024-01-02T03:04:05Z') ? 'T' : 'F'","now":1800000000123,"out":"\"T\""}
+{"expr":"($moment('2024-01-02T03:04:05Z')).format('YYYY')","now":1800000000123,"out":"\"2024\""}
+{"expr":"($moment('2024-01-02T03:04:05Z')).isValid()","now":1800000000123,"out":"true"}
+{"expr":"$count([$moment('2024-01-02T03:04:05Z')])","now":1800000000123,"out":"1"}
+{"expr":"$distinct([$moment('2024-01-02T03:04:05Z'), $moment('2024-01-02T03:04:05Z')])","now":1800000000123,"out":"[\"2024-01-02T03:04:05.000Z\"]"}
+{"expr":"$type($moment('x'))","now":1800000000123,"out":"\"object\""}
+{"expr":"$string($moment('x'))","now":1800000000123,"out":"\"null\""}
+{"expr":"$moment('x') & '!'","now":1800000000123,"out":"\"null!\""}
+{"expr":"$moment('x') = $moment('x')","now":1800000000123,"out":"true"}
+{"expr":"$moment('x') != $moment('x')","now":1800000000123,"out":"false"}
+{"expr":"$exists($moment('x'))","now":1800000000123,"out":"true"}
+{"expr":"$boolean($moment('x'))","now":1800000000123,"out":"true"}
+{"expr":"$not($moment('x'))","now":1800000000123,"out":"false"}
+{"expr":"[$moment('x'), 1]","now":1800000000123,"out":"[null,1]"}
+{"expr":"{'m': $moment('x')}","now":1800000000123,"out":"{\"m\":null}"}
+{"expr":"$string([$moment('x')])","now":1800000000123,"out":"\"[null]\""}
+{"expr":"$string({'m': $moment('x')})","now":1800000000123,"out":"\"{\\\"m\\\":null}\""}
+{"expr":"$moment('x') ? 'T' : 'F'","now":1800000000123,"out":"\"T\""}
+{"expr":"($moment('x')).format('YYYY')","now":1800000000123,"out":"\"Invalid date\""}
+{"expr":"($moment('x')).isValid()","now":1800000000123,"out":"false"}
+{"expr":"$count([$moment('x')])","now":1800000000123,"out":"1"}
+{"expr":"$distinct([$moment('x'), $moment('x')])","now":1800000000123,"out":"[null]"}
+{"expr":"$type($moment(1704164645000))","now":1800000000123,"out":"\"object\""}
+{"expr":"$string($moment(1704164645000))","now":1800000000123,"out":"\"\\\"2024-01-02T03:04:05.000Z\\\"\""}
+{"expr":"$moment(1704164645000) & '!'","now":1800000000123,"out":"\"\\\"2024-01-02T03:04:05.000Z\\\"!\""}
+{"expr":"$moment(1704164645000) = $moment(1704164645000)","now":1800000000123,"out":"true"}
+{"expr":"$moment(1704164645000) != $moment(1704164645000)","now":1800000000123,"out":"false"}
+{"expr":"$exists($moment(1704164645000))","now":1800000000123,"out":"true"}
+{"expr":"$boolean($moment(1704164645000))","now":1800000000123,"out":"true"}
+{"expr":"$not($moment(1704164645000))","now":1800000000123,"out":"false"}
+{"expr":"[$moment(1704164645000), 1]","now":1800000000123,"out":"[\"2024-01-02T03:04:05.000Z\",1]"}
+{"expr":"{'m': $moment(1704164645000)}","now":1800000000123,"out":"{\"m\":\"2024-01-02T03:04:05.000Z\"}"}
+{"expr":"$string([$moment(1704164645000)])","now":1800000000123,"out":"\"[\\\"2024-01-02T03:04:05.000Z\\\"]\""}
+{"expr":"$string({'m': $moment(1704164645000)})","now":1800000000123,"out":"\"{\\\"m\\\":\\\"2024-01-02T03:04:05.000Z\\\"}\""}
+{"expr":"$moment(1704164645000) ? 'T' : 'F'","now":1800000000123,"out":"\"T\""}
+{"expr":"($moment(1704164645000)).format('YYYY')","now":1800000000123,"out":"\"2024\""}
+{"expr":"($moment(1704164645000)).isValid()","now":1800000000123,"out":"true"}
+{"expr":"$count([$moment(1704164645000)])","now":1800000000123,"out":"1"}
+{"expr":"$distinct([$moment(1704164645000), $moment(1704164645000)])","now":1800000000123,"out":"[\"2024-01-02T03:04:05.000Z\"]"}
+{"expr":"$moment('2024-01-02T03:04:05Z') = $moment('2024-01-02T03:04:05Z')","now":1800000000123,"out":"true"}
+{"expr":"$moment('2024-01-02T03:04:05Z') = $moment('2024-01-02T03:04:05Z').utc()","now":1800000000123,"out":"false"}
+{"expr":"$moment('2024-01-02T03:04:05Z') != $moment('2024-01-02T03:04:05Z').utc()","now":1800000000123,"out":"true"}
+{"expr":"($m := $moment('2024-01-02T03:04:05Z'); $m in [$m])","now":1800000000123,"out":"true"}
+{"expr":"($m := $moment('2024-01-02T03:04:05Z'); $m in [$clone($m)])","now":1800000000123,"out":"false"}
+{"expr":"$moment('2024-01-02T03:04:05Z') in [$moment('2024-01-02T03:04:05Z')]","now":1800000000123,"out":"false"}
+{"expr":"$moment('2024-01-02T03:04:05Z') in $moment('2024-01-02T03:04:05Z')","now":1800000000123,"out":"false"}
+{"expr":"$count($distinct([$moment('2024-01-02T03:04:05Z'),$moment('2024-01-02T03:04:05Z').utc(),$moment('2024-01-02T03:04:05Z')]))","now":1800000000123,"out":"2"}
+{"expr":"$distinct([$moment('2024-01-02T03:04:05Z'),$moment('2024-01-02T03:04:05Z').utc(),$moment('2024-01-02T03:04:05Z')])","now":1800000000123,"out":"[\"2024-01-02T03:04:05.000Z\",\"2024-01-02T03:04:05.000Z\"]"}
+{"expr":"$moment('2024-01-02').format = $moment('2024-01-03').format","now":1800000000123,"out":"true"}
+{"expr":"$moment('2024-01-02').format != $moment('2024-01-03').utcOffset('+08:00').format","now":1800000000123,"out":"false"}
+{"expr":"$moment('2024-01-02').format = $moment('2024-01-02').utc","now":1800000000123,"out":"false"}
+{"expr":"$moment('2024-01-02').nope = $moment('2024-01-02').nope","now":1800000000123,"out":"false"}
+{"expr":"$map(['2024-01-02','2024-02-03'], $moment)","now":1800000000123,"out":"[\"2024-01-02T00:00:00.000Z\",\"2024-02-03T00:00:00.000Z\"]"}
+{"expr":"$map(['2024-01-02','2024-02-03'], $moment).format","now":1800000000123,"out":"[null,null]"}
+{"expr":"$map(['2024-01-02','2024-02-03'], function($v){$moment($v).format('MM')})","now":1800000000123,"out":"[\"01\",\"02\"]"}
+{"expr":"$filter([$moment('2024-01-02'),$moment('x')], function($v){$v.isValid()})","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$filter([$moment('2024-01-02'),$moment('x')], function($v){$v.isValid()}).format('YYYY-MM-DD')","now":1800000000123,"out":"\"2024-01-02\""}
+{"expr":"$filter([1,2,3], function($v){$moment('2024-01-02')})","now":1800000000123,"out":"[1,2,3]"}
+{"expr":"[1,2,3][$moment('2024-01-02')]","now":1800000000123,"out":"[1,2,3]"}
+{"expr":"[1,2,3][$moment('x')]","now":1800000000123,"out":"[1,2,3]"}
+{"expr":"['a','b'][$moment('2024-01-02')]","now":1800000000123,"out":"[\"a\",\"b\"]"}
+{"expr":"$merge([$moment('2024-01-02')])","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$merge($moment('2024-01-02'))","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$merge([$moment('x')])","now":1800000000123,"out":"null"}
+{"expr":"$merge([$moment('2024-01-02'),{'a':1}])","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$merge([{'a':1},$moment('2024-01-02')])","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$string($merge([$moment('2024-01-02')]))","now":1800000000123,"out":"\"\\\"2024-01-02T00:00:00.000Z\\\"\""}
+{"expr":"$reverse($moment('2024-01-02'))","now":1800000000123,"out":"[\"2024-01-02T00:00:00.000Z\"]"}
+{"expr":"$shuffle($moment('2024-01-02'))","now":1800000000123,"out":"[\"2024-01-02T00:00:00.000Z\"]"}
+{"expr":"$append($moment('2024-01-02'),1)","now":1800000000123,"out":"[\"2024-01-02T00:00:00.000Z\",1]"}
+{"expr":"$zip($moment('2024-01-02'),[1,2])","now":1800000000123,"out":"[[\"2024-01-02T00:00:00.000Z\",1]]"}
+{"expr":"$count($moment('2024-01-02'))","now":1800000000123,"out":"1"}
+{"expr":"$count($moment('2024-01-02')[])","now":1800000000123,"out":"1"}
+{"expr":"$type($moment('2024-01-02')[])","now":1800000000123,"out":"\"object\""}
+{"expr":"$string($clone($moment('2024-01-02')))","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$type($clone($moment('2024-01-02')))","now":1800000000123,"out":"\"string\""}
+{"expr":"$string($clone($moment('x')))","now":1800000000123,"out":"\"null\""}
+{"expr":"$type($clone($moment('x')))","now":1800000000123,"out":"\"null\""}
+{"expr":"$clone($moment('2024-01-02')).isValid()","now":1800000000123,"err_code":"T1006","err_token":"isValid","err_pos":38}
+{"expr":"{\"m\":$moment('2024-01-02')} ~> |$|{\"a\":1}|","now":1800000000123,"out":"{\"m\":\"2024-01-02T00:00:00.000Z\",\"a\":1}"}
+{"expr":"{\"a\":1} ~> |$|{\"m\":$moment('2024-01-02')}|","now":1800000000123,"out":"{\"a\":1,\"m\":\"2024-01-02T00:00:00.000Z\"}"}
+{"expr":"{\"m\":$moment('2024-01-02')} ~> |m|{},\"x\"|","now":1800000000123,"out":"{\"m\":\"2024-01-02T00:00:00.000Z\"}"}
+{"expr":"{\"m\":$moment('x')} ~> |$|{\"a\":1}|","now":1800000000123,"out":"{\"m\":null,\"a\":1}"}
+{"expr":"$moment('2024-01-02') ~> |$|{}|","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$moment('2024-01-02') ~> |$|{}, 'format'|","now":1800000000123,"out":"\"2024-01-02T00:00:00.000Z\""}
+{"expr":"$sum([$moment('2024-01-02')])","now":1800000000123,"err_code":"T0412","err_token":"sum","err_pos":5,"err_value":"(omitted)"}
+{"expr":"$string($moment('2024-01-02'))","now":1800000000123,"out":"\"\\\"2024-01-02T00:00:00.000Z\\\"\""}
+{"expr":"$string($moment('x'))","now":1800000000123,"out":"\"null\""}
+{"expr":"$moment('2024-01-02T03:04:05Z').format(123)","now":1800000000123,"err_code":"T0410"}
+{"expr":"$moment('2024-01-02T03:04:05Z').format(true)","now":1800000000123,"err_code":"T0410"}
+{"expr":"$moment('2024-01-02T03:04:05Z').format({})","now":1800000000123,"err_code":"T0410"}
+{"expr":"$moment('2024-01-02T03:04:05Z').nope()","now":1800000000123,"err_code":"T1006","err_token":"nope","err_pos":37}
+{"expr":"$moment(x)","now":1800000000123,"data":"{\"x\":\"2024-01-02T03:04:05Z\"}","out":"\"2024-01-02T03:04:05.000Z\""}
+{"expr":"$moment(x)","now":1800000000123,"data":"{\"x\":null}","out":"null"}
+{"expr":"$moment(x)","now":1800000000123,"data":"{\"x\":\"\"}","out":"null"}
+{"expr":"$moment(x)","now":1800000000123,"data":"{\"x\":0}","out":"\"1970-01-01T00:00:00.000Z\""}
+{"expr":"$moment(x)","now":1800000000123,"data":"{\"x\":1704164645000}","out":"\"2024-01-02T03:04:05.000Z\""}
+{"expr":"$moment(x)","now":1800000000123,"data":"{\"x\":[]}","out":"\"2027-01-15T08:00:00.123Z\""}
+{"expr":"$moment(x)","now":1800000000123,"data":"{\"x\":{}}","out":"\"2027-01-15T08:00:00.123Z\""}
+{"expr":"$moment(x).format('YYYY-MM-DD')","now":1800000000123,"data":"{\"x\":\"2024-01-02\"}","out":"\"2024-01-02\""}
+{"expr":"$moment(x, 'YYYY-MM-DD').format('DD/MM/YYYY')","now":1800000000123,"data":"{\"x\":\"2024-01-02\"}","out":"\"02/01/2024\""}
+{"expr":"$type(x)","now":1800000000123,"data":"{\"x\":\"2024-01-02\"}","out":"\"string\""}
+{"expr":"$map(xs, function($v){$moment($v).format('YYYY-MM')})","now":1800000000123,"data":"{\"xs\":[\"2024-01-02\",\"2024-12-31\"]}","out":"[\"2024-01\",\"2024-12\"]"}
+{"expr":"$map(xs, $moment)","now":1800000000123,"data":"{\"xs\":[\"2024-01-02\",\"2024-02-03\"]}","out":"[\"2024-01-02T00:00:00.000Z\",\"2024-02-03T00:00:00.000Z\"]"}
+{"expr":"$count($distinct([$moment(x), $moment(x).utc(), $moment(x)]))","now":1800000000123,"data":"{\"x\":\"2024-01-02T03:04:05Z\"}","out":"2"}
+{"expr":"xs[$moment($).isValid()].format('YYYY-MM-DD')","now":1800000000123,"data":"{\"xs\":[\"2024-01-02\",\"x\",\"2024-03-04\"]}","err_code":"T1006","err_token":"format","err_pos":32}
+{"expr":"{'items': xs.({'d': $moment($).utc().format('YYYY-MM-DD')})}","now":1800000000123,"data":"{\"xs\":[\"2024-01-02\",\"2024-02-03\"]}","out":"{\"items\":[{\"d\":\"2024-01-02\"},{\"d\":\"2024-02-03\"}]}"}
+{"expr":"$moment(x) = $moment(y)","now":1800000000123,"data":"{\"x\":\"2024-01-02T03:04:05Z\",\"y\":\"2024-01-02T03:04:05Z\"}","out":"true"}
+{"expr":"$moment(x) = $moment(y)","now":1800000000123,"data":"{\"x\":\"2024-01-02T03:04:05Z\",\"y\":\"2024-01-03T03:04:05Z\"}","out":"false"}
+{"expr":"$string($moment(x))","now":1800000000123,"data":"{\"x\":\"2024-01-02T03:04:05Z\"}","out":"\"\\\"2024-01-02T03:04:05.000Z\\\"\""}
+{"expr":"$string($moment(x))","now":1800000000123,"data":"{\"x\":\"bogus\"}","out":"\"null\""}

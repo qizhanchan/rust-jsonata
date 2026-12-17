@@ -1,0 +1,23 @@
+[package]
+name = "jsonata"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+jsonata-value.workspace = true
+jsonata-regex.workspace = true
+jsonata-ext.workspace = true
+jsonata-parser.workspace = true
+jsonata-format.workspace = true
+memchr.workspace = true
+stacker.workspace = true
+foldhash.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+alloc-probe.workspace = true

@@ -1,0 +1,9 @@
+[package]
+name = "alloc-probe"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "alloc_probe"
+path = "src/lib.rs"
